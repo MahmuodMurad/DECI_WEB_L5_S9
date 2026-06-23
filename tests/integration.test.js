@@ -24,6 +24,9 @@ const app = require('../app');
 const User = require('../models/User');
 const mongoose = require('mongoose');
 
+// Require the shared in-memory database setup
+require('./setup');
+
 // ──────────────────────────────────────────────
 // Test Suite: User API (Create + Read)
 // ──────────────────────────────────────────────

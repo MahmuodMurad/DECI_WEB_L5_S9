@@ -8,9 +8,6 @@
 // ============================================
 
 module.exports = {
-  // Run this file before any test suite
-  setupFilesAfterEnv: ['./tests/setup.js'],
-
   // Give tests extra time (60s) for the initial in-memory MongoDB binary download
   testTimeout: 60000,
 

@@ -132,6 +132,33 @@ app.post('/api/login', async (req, res) => {
   }
 });
 
+const Task = require('./models/Task');
+const { protect } = require('./utils/auth');
+
+// ──────────────────────────────────────────────
+// ROUTE: POST /api/tasks — Create a new task (Protected)
+// ──────────────────────────────────────────────
+app.post('/api/tasks', protect, async (req, res) => {
+  try {
+    const task = await Task.create(req.body);
+    res.status(201).json(task); // Return the raw task object directly
+  } catch (error) {
+    res.status(400).json({ status: 'fail', message: error.message });
+  }
+});
+
+// ──────────────────────────────────────────────
+// ROUTE: GET /api/tasks — Get all tasks (Protected)
+// ──────────────────────────────────────────────
+app.get('/api/tasks', protect, async (req, res) => {
+  try {
+    const tasks = await Task.find();
+    res.status(200).json(tasks); // Return the array directly
+  } catch (error) {
+    res.status(500).json({ status: 'error', message: error.message });
+  }
+});
+
 // ──────────────────────────────────────────────
 // 404 catch-all
 // ──────────────────────────────────────────────

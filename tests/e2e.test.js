@@ -26,6 +26,9 @@ const request = require('supertest');
 const app = require('../app');
 const mongoose = require('mongoose');
 
+// Require the shared in-memory database setup
+require('./setup');
+
 // ──────────────────────────────────────────────
 // E2E Flow 1: Complete Registration → Login → Get Dashboard
 // ──────────────────────────────────────────────
